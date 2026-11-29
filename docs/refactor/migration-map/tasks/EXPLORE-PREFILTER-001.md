@@ -15,7 +15,7 @@
 ## 交付记录（编码窗口填写）
 
 - 分支 / PR / Ready：`codex/explore-prefilter` / [#189](https://github.com/wei500L/newwei/pull/189) / 是（Ready）。
-- 最终 head SHA：（文档回填提交后的分支 tip，见 PR 最新提交；代码提交 `283b3dadb4590de26ce9f56f2436fed1af5a3593`）。
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：待 CI 完成后回填（首次推送 run `46310858602`）。
+- 最终 head SHA（已由普通 CI 验证的代码+单测提交）：`6924508054cd1ab803694343f9aec9ae551e5fd4`（本行所属仅为 docs-only 回填提交，不改代码）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46311004709`，`headSha=6924508054cd1ab803694343f9aec9ae551e5fd4`，`conclusion=success`；jobs：`verify` success、`vector-integration` success、`api-go-user-settings-integration` success、`globe-vendor` success；`go-modules-regen` / `contract-baseline-regen` skipped（regen 通道，不计通过）。
 - 实际范围 / 排除项：仅新增 `apps/api-go/internal/exploration/extract/**`（`urlcanon.go`、`scope.go`、`freshness.go`、`classifier.go`、`challenge.go`、`digest.go`、`extract_test.go`）；真机 `go build`/`go test`/`go vet`/Docker/服务一律未运行（遵循本机禁令），`gofmt` 已通过；未连接任何真实服务或数据库。
-- 剩余问题：等待普通 CI 在精确 head 上的结论；无其他已知未决项。
+- 剩余问题：无。Wave 2 的 `engine`/`planner` 消费本包导出的 `CanonicalizeURL` / `CheckScope` / `BuildPageDigest` / `PageStructuralDigest`。
