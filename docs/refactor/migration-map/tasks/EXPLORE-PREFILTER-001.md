@@ -4,7 +4,7 @@
 
 ## 任务记录
 
-- 状态：`planned`（提示词已生成，未认领）。
+- 状态：`pr_open`（已在独立 worktree 实现，Ready PR 待评审）。
 - 规划基线：`origin/main = 5a0819e6794a9aac0a542effa5ca71840a68bf38`；规划时间：2026-11-29。
 - 波次：Wave 1B（与 `EXPLORE-CORE-001` 并行，零文件冲突）。
 - 前置：无。
@@ -14,8 +14,8 @@
 
 ## 交付记录（编码窗口填写）
 
-- 分支 / PR / Ready：
-- 最终 head SHA：
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：
-- 实际范围 / 排除项：
-- 剩余问题：
+- 分支 / PR / Ready：`codex/explore-prefilter` / [#189](https://github.com/wei500L/newwei/pull/189) / 是（Ready）。
+- 最终 head SHA：（文档回填提交后的分支 tip，见 PR 最新提交；代码提交 `283b3dadb4590de26ce9f56f2436fed1af5a3593`）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：待 CI 完成后回填（首次推送 run `46310858602`）。
+- 实际范围 / 排除项：仅新增 `apps/api-go/internal/exploration/extract/**`（`urlcanon.go`、`scope.go`、`freshness.go`、`classifier.go`、`challenge.go`、`digest.go`、`extract_test.go`）；真机 `go build`/`go test`/`go vet`/Docker/服务一律未运行（遵循本机禁令），`gofmt` 已通过；未连接任何真实服务或数据库。
+- 剩余问题：等待普通 CI 在精确 head 上的结论；无其他已知未决项。
