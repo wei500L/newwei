@@ -366,7 +366,8 @@ func TestAppendStepAllocatesNextSequence(t *testing.T) {
 		case strings.Contains(query, "FROM `ExplorationRun`") && strings.Contains(query, "FOR UPDATE"):
 			return rowsWithValues([]string{"id"}, "r1"), nil
 		case strings.Contains(query, "COALESCE(MAX(`sequence`)"):
-			return rowsWithValues([]string{"seq"}, int64(5)), nil
+			// The SQL already applies + 1, so the driver returns 6 for a max of 5.
+			return rowsWithValues([]string{"seq"}, int64(6)), nil
 		}
 		return emptyRows(), nil
 	}
