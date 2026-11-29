@@ -156,7 +156,6 @@ func BuildPageDigest(input RawPageInput, scope ScopePolicy, rules HeuristicRules
 // aggregate scores and keeps the highest-value top samples and clusters.
 func buildClusters(candidates map[string]ScoredCandidate) []LinkCluster {
 	type bucket struct {
-		host     string
 		template string
 		values   []ScoredCandidate
 	}
@@ -166,7 +165,7 @@ func buildClusters(candidates map[string]ScoredCandidate) []LinkCluster {
 		key := candidate.Canon.Host + "|" + template
 		entry, ok := groups[key]
 		if !ok {
-			entry = &bucket{host: candidate.Canon.Host, template: template}
+			entry = &bucket{template: template}
 			groups[key] = entry
 		}
 		entry.values = append(entry.values, candidate)
@@ -300,8 +299,6 @@ func classifyPageKind(digest PageStructuralDigest) string {
 		return "list"
 	case digest.LinkDensity >= 0.2:
 		return "hub"
-	case digest.PlainTextChars == 0 && digest.LinkCount == 0:
-		return "unknown"
 	default:
 		return "unknown"
 	}
