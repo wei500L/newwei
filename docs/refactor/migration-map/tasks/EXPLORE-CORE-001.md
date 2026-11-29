@@ -15,8 +15,12 @@
 ## 交付记录（编码窗口填写）
 
 - 分支 / PR / Ready：`codex/explore-core`；[PR #190](https://github.com/wei500L/newwei/pull/190)（Ready，非 draft）；worktree `/Users/oo/project/newwei-explore-core`。
-- 最终 head SHA（代码）：`4c01836abcb84559d28160b090540f17ccb7e563`（其后本交付记录为纯文档提交）。
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46312182468`，`conclusion=success`，`headSha=4c01836abcb84559d28160b090540f17ccb7e563`；`verify`、`vector-integration`、`api-go-user-settings-integration`、`globe-vendor` 均 success；`contract-baseline-regen`、`go-modules-regen` 为 skipped（不计通过）。首次 run `46311245854` 因序号单测 fake 返回值差 1 失败，已修复（`4c01836a`）后重跑通过。
+- 最终 head SHA（代码）：`5a7743306be4a09e529d8e48a17839ab1804f6a3`（其后本交付记录为纯文档提交）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46316517960`，`conclusion=success`，`headSha=5a7743306be4a09e529d8e48a17839ab1804f6a3`；`verify`、`vector-integration`、`api-go-user-settings-integration`、`globe-vendor` 均 success；`contract-baseline-regen`、`go-modules-regen` 为 skipped（不计通过）。首次 run `46311245854` 因序号单测 fake 返回值差 1 失败，已修复（`4c01836a`）后重跑通过。
+- 复审收口（3 项，已随 `5a774330` 修复并通过 CI）：
+  - `domain.Store` 新增并导出 `GetNode(ctx, orgID, id)`，`store/node_store.go` 导出实现供 DeliveryBridge 手动补录复用；
+  - `UpsertNodes` 的 `ON DUPLICATE KEY UPDATE` 仅在既有 `status='queued'` 时刷新 `kind/title/priorityScore/freshnessScore/updatedAt`，避免回写覆盖已完成/失败节点；
+  - `TransitionRunStatus` 进入 `planning`/`exploring` 时补 `startedAt = COALESCE(startedAt, ?)`；`MatchBlueprintForHost` 增加 `*.parent-host` 通配二级回退匹配，均带单测。
 - 实际范围：
   - `packages/db/prisma/schema.prisma`：仅追加 6 枚举（`ExplorationRunStatus/RunMode/NodeKind/NodeStatus/BlueprintStatus/StepPhase`）、6 模型（`ExplorationBlueprint/BlueprintVersion/Mission/Run/Node/Step`）与 `Org` 6 个反向关系字段；未改任何既有 `Crawl*` 模型。
   - `packages/db/prisma/migrations/20261129000000_add_exploration_v2/migration.sql`：6 表 MySQL 8 DDL + 6 个 `orgId` 外键 `ON DELETE CASCADE`。
