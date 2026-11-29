@@ -208,13 +208,27 @@ func (s *MySQLStore) TransitionRunStatus(ctx context.Context, orgID, id string, 
 		return nil, domain.InvalidInput("invalid run status transition")
 	}
 	now := nowUTC()
+	setClauses := []string{
+		"`status` = ?",
+		"`stopReason` = COALESCE(?, `stopReason`)",
+		"`finishedAt` = COALESCE(?, `finishedAt`)",
+	}
+	args := []any{string(to), nullString(stopReason)}
 	var finishedAt any
 	if to.IsTerminal() {
 		finishedAt = now
 	}
-	result, err := s.db.ExecContext(ctx,
-		"UPDATE `ExplorationRun` SET `status` = ?, `stopReason` = COALESCE(?, `stopReason`), `finishedAt` = COALESCE(?, `finishedAt`), `updatedAt` = ? WHERE `id` = ? AND `orgId` = ? AND `status` = ?",
-		string(to), nullString(stopReason), finishedAt, now, id, orgID, string(from))
+	args = append(args, finishedAt)
+	// planning/exploring are the run's active phases: record the first time it
+	// actually started and never overwrite it on later transitions.
+	if to == domain.RunStatusPlanning || to == domain.RunStatusExploring {
+		setClauses = append(setClauses, "`startedAt` = COALESCE(`startedAt`, ?)")
+		args = append(args, now)
+	}
+	setClauses = append(setClauses, "`updatedAt` = ?")
+	args = append(args, now, id, orgID, string(from))
+	query := "UPDATE `ExplorationRun` SET " + strings.Join(setClauses, ", ") + " WHERE `id` = ? AND `orgId` = ? AND `status` = ?"
+	result, err := s.db.ExecContext(ctx, query, args...)
 	if err != nil {
 		return nil, dbError(err)
 	}

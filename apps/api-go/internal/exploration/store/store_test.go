@@ -404,6 +404,11 @@ func TestUpsertNodesUsesOrgScopeAndDuplicateKey(t *testing.T) {
 	if len(statements) != 1 || !strings.Contains(statements[0], "ON DUPLICATE KEY UPDATE") {
 		t.Fatalf("upsert must be idempotent: %v", statements)
 	}
+	// Volatile learning attributes may only be refreshed while the existing row is
+	// still queued; a completed/failed node must keep its learned values.
+	if !strings.Contains(statements[0], "IF(`status` = 'queued'") {
+		t.Fatalf("upsert must guard updates on queued status: %s", statements[0])
+	}
 	args := state.execArgs[0]
 	foundOrg := false
 	for _, arg := range args {
@@ -437,4 +442,101 @@ func TestRequeueFailedNodesReturnsCount(t *testing.T) {
 // mustColumns strips backticks so a column constant can be used as fake columns.
 func mustColumns(constant string) string {
 	return strings.ReplaceAll(constant, "`", "")
+}
+
+func TestMatchBlueprintForHostWildcardFallback(t *testing.T) {
+	state := &fakeState{}
+	var hosts []string
+	state.queryHandler = func(_ string, args []driver.NamedValue) (driver.Rows, error) {
+		host := ""
+		if len(args) >= 2 {
+			if value, ok := args[1].Value.(string); ok {
+				host = value
+			}
+		}
+		hosts = append(hosts, host)
+		if host == "*.example.com" {
+			return rowsWithValues(strings.Split(mustColumns(blueprintColumns), ", "), blueprintRowValues("bp1", "org-a", "*.example.com")...), nil
+		}
+		return emptyRows(), nil
+	}
+	store := NewMySQLStore(newFakeDB(state))
+	blueprint, err := store.MatchBlueprintForHost(context.Background(), "org-a", "news.example.com")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if blueprint == nil || blueprint.MatchHost != "*.example.com" {
+		t.Fatalf("wildcard blueprint not returned: %+v", blueprint)
+	}
+	if len(hosts) != 2 || hosts[0] != "news.example.com" || hosts[1] != "*.example.com" {
+		t.Fatalf("unexpected lookup sequence: %v", hosts)
+	}
+}
+
+func TestMatchBlueprintForHostExactSkipsFallback(t *testing.T) {
+	state := &fakeState{}
+	queries := 0
+	state.queryHandler = func(_ string, _ []driver.NamedValue) (driver.Rows, error) {
+		queries++
+		return rowsWithValues(strings.Split(mustColumns(blueprintColumns), ", "), blueprintRowValues("bp1", "org-a", "news.example.com")...), nil
+	}
+	store := NewMySQLStore(newFakeDB(state))
+	if _, err := store.MatchBlueprintForHost(context.Background(), "org-a", "news.example.com"); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if queries != 1 {
+		t.Fatalf("exact match must not fall back, queries=%d", queries)
+	}
+}
+
+func TestTransitionRunStatusSetsStartedAtOnlyWhenActive(t *testing.T) {
+	cases := []struct {
+		name     string
+		to       domain.RunStatus
+		contains bool
+	}{
+		{"planning", domain.RunStatusPlanning, true},
+		{"exploring", domain.RunStatusExploring, true},
+		{"completed", domain.RunStatusCompleted, false},
+	}
+	for _, tc := range cases {
+		state := &fakeState{}
+		state.execHandler = func(string, []driver.NamedValue) (driver.Result, error) {
+			return fakeResult{rows: 1}, nil
+		}
+		state.queryHandler = func(query string, _ []driver.NamedValue) (driver.Rows, error) {
+			if strings.Contains(query, "`goalPrompt`") {
+				return rowsWithValues(strings.Split(mustColumns(runColumns), ", "), runRowValues("r1", "org-a", string(tc.to))...), nil
+			}
+			return emptyRows(), nil
+		}
+		store := NewMySQLStore(newFakeDB(state))
+		if _, err := store.TransitionRunStatus(context.Background(), "org-a", "r1", domain.RunStatusPending, tc.to, nil); err != nil {
+			t.Fatalf("%s: unexpected error: %v", tc.name, err)
+		}
+		statement := state.executedStatements()[0]
+		if got := strings.Contains(statement, "`startedAt` = COALESCE(`startedAt`, ?)"); got != tc.contains {
+			t.Fatalf("%s: startedAt clause presence = %v, want %v: %s", tc.name, got, tc.contains, statement)
+		}
+	}
+}
+
+func TestGetNodeScopesByOrg(t *testing.T) {
+	state := &fakeState{}
+	var capturedOrg string
+	state.queryHandler = func(_ string, args []driver.NamedValue) (driver.Rows, error) {
+		for _, arg := range args {
+			if value, ok := arg.Value.(string); ok {
+				capturedOrg = value
+			}
+		}
+		return emptyRows(), nil
+	}
+	store := NewMySQLStore(newFakeDB(state))
+	if _, err := store.GetNode(context.Background(), "org-a", "n1"); !errors.Is(err, domain.ErrNotFound) {
+		t.Fatalf("expected ErrNotFound, got %v", err)
+	}
+	if capturedOrg != "org-a" {
+		t.Fatalf("org filter not applied, captured %q", capturedOrg)
+	}
 }

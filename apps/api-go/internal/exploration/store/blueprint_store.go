@@ -233,16 +233,50 @@ func (s *MySQLStore) UpdateBlueprint(ctx context.Context, blueprint *domain.Expl
 
 // MatchBlueprintForHost finds the best non-archived blueprint for a host. A
 // degraded blueprint is still returned so the engine can detect drift and fall
-// back to auto-discovery.
+// back to auto-discovery. Lookup first tries an exact host match, then a single
+// wildcard fallback on the parent host (news.example.com -> *.example.com).
 func (s *MySQLStore) MatchBlueprintForHost(ctx context.Context, orgID, host string) (*domain.ExplorationBlueprint, error) {
+	normalized := strings.ToLower(strings.TrimSpace(host))
+	blueprint, err := s.matchBlueprintByHost(ctx, orgID, normalized)
+	if err == nil {
+		return blueprint, nil
+	}
+	if !errors.Is(err, domain.ErrNotFound) {
+		return nil, err
+	}
+	wildcard := wildcardForHost(normalized)
+	if wildcard == "" {
+		return nil, err
+	}
+	return s.matchBlueprintByHost(ctx, orgID, wildcard)
+}
+
+// matchBlueprintByHost runs one exact matchHost lookup scoped to orgId.
+func (s *MySQLStore) matchBlueprintByHost(ctx context.Context, orgID, matchHost string) (*domain.ExplorationBlueprint, error) {
 	row := s.db.QueryRowContext(ctx,
 		"SELECT "+blueprintColumns+" FROM `ExplorationBlueprint` WHERE `orgId` = ? AND `matchHost` = ? AND `status` IN ('active', 'degraded') ORDER BY (`status` = 'active') DESC, `updatedAt` DESC LIMIT 1",
-		orgID, strings.TrimSpace(host))
+		orgID, matchHost)
 	blueprint, err := scanBlueprint(row)
 	if err != nil {
 		return nil, dbError(err)
 	}
 	return blueprint, nil
+}
+
+// wildcardForHost derives a single-label wildcard key from a concrete host:
+// news.example.com -> *.example.com. Apex hosts (example.com) and single-label
+// hosts (localhost) have no meaningful parent, so they return "".
+func wildcardForHost(host string) string {
+	host = strings.TrimSuffix(strings.TrimSpace(host), ".")
+	idx := strings.Index(host, ".")
+	if idx <= 0 {
+		return ""
+	}
+	parent := host[idx+1:]
+	if parent == "" || !strings.Contains(parent, ".") {
+		return ""
+	}
+	return "*." + parent
 }
 
 // CreateBlueprintVersion inserts a candidate/canonical version. When version <= 0

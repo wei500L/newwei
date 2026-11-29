@@ -29,6 +29,9 @@ type MySQLStore struct {
 	db *sql.DB
 }
 
+// Compile-time guarantee that MySQLStore satisfies the full domain.Store contract.
+var _ domain.Store = (*MySQLStore)(nil)
+
 // NewMySQLStore builds a store around an existing pool. The pool is owned by the
 // caller's wiring; Close only closes what this store was handed.
 func NewMySQLStore(db *sql.DB) *MySQLStore {

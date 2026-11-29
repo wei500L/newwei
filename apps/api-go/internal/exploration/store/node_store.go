@@ -107,8 +107,10 @@ func scanNode(row rowScanner) (*domain.ExplorationNode, error) {
 	return node, nil
 }
 
-// UpsertNodes batch-inserts nodes idempotently on UNIQUE(runId, urlFingerprint),
-// refreshing the volatile scoring columns when a node already exists.
+// UpsertNodes batch-inserts nodes idempotently on UNIQUE(runId, urlFingerprint).
+// An existing row that is still queued has its volatile scoring columns refreshed
+// from the new discovery; once a node has moved on (fetching/completed/failed) its
+// learning attributes are left untouched so a late re-crawl cannot regress them.
 func (s *MySQLStore) UpsertNodes(ctx context.Context, orgID string, nodes []*domain.ExplorationNode) error {
 	if len(nodes) == 0 {
 		return nil
@@ -161,7 +163,7 @@ func (s *MySQLStore) UpsertNodes(ctx context.Context, orgID string, nodes []*dom
 		return nil
 	}
 	query := "INSERT INTO `ExplorationNode` (" + nodeColumns + ") VALUES " + strings.Join(values, ",") +
-		" ON DUPLICATE KEY UPDATE `kind` = VALUES(`kind`), `title` = VALUES(`title`), `priorityScore` = VALUES(`priorityScore`), `freshnessScore` = VALUES(`freshnessScore`), `updatedAt` = VALUES(`updatedAt`)"
+		" ON DUPLICATE KEY UPDATE `kind` = IF(`status` = 'queued', VALUES(`kind`), `kind`), `title` = IF(`status` = 'queued', VALUES(`title`), `title`), `priorityScore` = IF(`status` = 'queued', VALUES(`priorityScore`), `priorityScore`), `freshnessScore` = IF(`status` = 'queued', VALUES(`freshnessScore`), `freshnessScore`), `updatedAt` = IF(`status` = 'queued', VALUES(`updatedAt`), `updatedAt`)"
 	if _, err := s.db.ExecContext(ctx, query, args...); err != nil {
 		return dbError(err)
 	}
@@ -251,11 +253,12 @@ func (s *MySQLStore) UpdateNodeOutcome(ctx context.Context, node *domain.Explora
 		return nil, domain.NotFoundError("exploration node")
 	}
 	node.UpdatedAt = now
-	return s.getNode(ctx, node.OrgID, node.ID)
+	return s.GetNode(ctx, node.OrgID, node.ID)
 }
 
-// getNode reloads one node by id, scoped to orgId.
-func (s *MySQLStore) getNode(ctx context.Context, orgID, id string) (*domain.ExplorationNode, error) {
+// GetNode reloads one node by id, scoped to orgId. It is part of domain.Store so
+// the delivery bridge can fetch a node for a manual re-delivery.
+func (s *MySQLStore) GetNode(ctx context.Context, orgID, id string) (*domain.ExplorationNode, error) {
 	row := s.db.QueryRowContext(ctx, "SELECT "+nodeColumns+" FROM `ExplorationNode` WHERE `id` = ? AND `orgId` = ? LIMIT 1", id, orgID)
 	node, err := scanNode(row)
 	if err != nil {

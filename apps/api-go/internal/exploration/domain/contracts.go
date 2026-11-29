@@ -39,6 +39,7 @@ type Store interface {
 	// Nodes
 	UpsertNodes(ctx context.Context, orgID string, nodes []*ExplorationNode) error
 	ClaimQueuedNodes(ctx context.Context, orgID, runID string, limit int) ([]*ExplorationNode, error)
+	GetNode(ctx context.Context, orgID, id string) (*ExplorationNode, error)
 	UpdateNodeOutcome(ctx context.Context, node *ExplorationNode) (*ExplorationNode, error)
 	ListNodes(ctx context.Context, filter NodeFilter) ([]*ExplorationNode, int, error)
 	RequeueFailedNodes(ctx context.Context, orgID, runID string) (int, error)
