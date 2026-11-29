@@ -126,10 +126,10 @@ func BuildPageDigest(input RawPageInput, scope ScopePolicy, rules HeuristicRules
 			digest.DroppedByReason[verdict.RejectReason]++
 			continue
 		}
+		// Only the anchor's own title feeds the heuristic. Falling back to the
+		// page-level title would leak its keywords (e.g. "Breaking") into every
+		// child link and inflate scores uniformly, so it is intentionally not used.
 		title := link.Title
-		if title == "" {
-			title = input.Title
-		}
 		sectionHint := link.SectionHint
 		if sectionHint == "" {
 			sectionHint = link.Group

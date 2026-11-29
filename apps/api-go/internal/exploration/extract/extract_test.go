@@ -312,6 +312,47 @@ func TestBuildPageDigestCompressesMixedLinks(t *testing.T) {
 	}
 }
 
+// TestBuildPageDigestDoesNotInheritPageTitleSignals is a regression test for the
+// bug where every child link inherited the parent page's title keywords. A page
+// titled "Breaking News" must not add a "priority:breaking" signal to links whose
+// own anchor text/title do not contain it.
+func TestBuildPageDigestDoesNotInheritPageTitleSignals(t *testing.T) {
+	digest := BuildPageDigest(RawPageInput{
+		URL:        "https://news.example.com/",
+		Title:      "Breaking News",
+		Markdown:   "Page intro paragraph that is long enough to produce visible text.",
+		StatusCode: 200,
+		Now:        fixedNow,
+		Links: []RawLink{
+			{Href: "https://news.example.com/section/sports/", Text: "Sports"},
+			{Href: "https://news.example.com/news/2026/11/29/123456", Text: "Local team wins"},
+		},
+	}, ScopePolicy{SeedHost: "news.example.com", DomainScope: "registrable_domain"}, HeuristicRules{})
+
+	sawCandidate := false
+	for _, cluster := range digest.Clusters {
+		for _, candidate := range cluster.AllCandidates {
+			sawCandidate = true
+			if hasSignalPrefix(candidate.MatchedSignals, "priority:breaking") {
+				t.Fatalf("child link inherited parent page title signal: %v (href=%s)", candidate.MatchedSignals, candidate.Canon.Canonical)
+			}
+		}
+	}
+	if !sawCandidate {
+		t.Fatalf("expected at least one scored candidate")
+	}
+
+	// Control: a link's own title still contributes its own keyword signal.
+	canon, ok := CanonicalizeURL("https://news.example.com/news/2026/11/29/123456", "", nil)
+	if !ok {
+		t.Fatalf("canonicalize control link failed")
+	}
+	withOwnTitle := ScoreCandidate(CandidateInput{Canon: canon, LinkText: "Local team wins", Title: "Breaking", Now: fixedNow}, HeuristicRules{})
+	if !hasSignalPrefix(withOwnTitle.MatchedSignals, "priority:breaking") {
+		t.Fatalf("link-level title should still contribute its own signal, got %v", withOwnTitle.MatchedSignals)
+	}
+}
+
 // hasSignalPrefix reports whether any signal starts with prefix.
 func hasSignalPrefix(signals []string, prefix string) bool {
 	for _, signal := range signals {
