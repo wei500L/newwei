@@ -15,7 +15,8 @@
 ## 交付记录（编码窗口填写）
 
 - 分支 / PR / Ready：`codex/explore-prefilter` / [#189](https://github.com/wei500L/newwei/pull/189) / 是（Ready）。
-- 最终 head SHA（已由普通 CI 验证的代码+单测提交）：`6924508054cd1ab803694343f9aec9ae551e5fd4`（本行所属仅为 docs-only 回填提交，不改代码）。
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46311004709`，`headSha=6924508054cd1ab803694343f9aec9ae551e5fd4`，`conclusion=success`；jobs：`verify` success、`vector-integration` success、`api-go-user-settings-integration` success、`globe-vendor` success；`go-modules-regen` / `contract-baseline-regen` skipped（regen 通道，不计通过）。
+- 最终 head SHA（已由普通 CI 验证的代码+单测提交）：`9bd0b81420688c7041f2aff75899da814dd7254f`（本行所属仅为 docs-only 回填提交，不改代码）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46314966980`，`headSha=9bd0b81420688c7041f2aff75899da814dd7254f`，`conclusion=success`；jobs：`verify` success、`vector-integration` success、`api-go-user-settings-integration` success、`globe-vendor` success；`go-modules-regen` / `contract-baseline-regen` skipped（regen 通道，不计通过）。
+- 复审修复：`digest.go` 移除 `link.Title == "" → input.Title` 回退，避免父页面标题关键词污染所有子链接启发式评分；`extract_test.go` 新增回归单测 `TestBuildPageDigestDoesNotInheritPageTitleSignals`（父页含 `Breaking` 时子链接不继承加分，而链接自身标题仍正常计分）。
 - 实际范围 / 排除项：仅新增 `apps/api-go/internal/exploration/extract/**`（`urlcanon.go`、`scope.go`、`freshness.go`、`classifier.go`、`challenge.go`、`digest.go`、`extract_test.go`）；真机 `go build`/`go test`/`go vet`/Docker/服务一律未运行（遵循本机禁令），`gofmt` 已通过；未连接任何真实服务或数据库。
 - 剩余问题：无。Wave 2 的 `engine`/`planner` 消费本包导出的 `CanonicalizeURL` / `CheckScope` / `BuildPageDigest` / `PageStructuralDigest`。
