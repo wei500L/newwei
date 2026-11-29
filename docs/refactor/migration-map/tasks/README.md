@@ -1,5 +1,21 @@
 # 任务认领与历史恢复索引
 
+## 2026-11-29 EXPLORE AI 自主探索系统 V2 重构（4 波次 9 项，全部 planned）
+
+基线 main `5a0819e6794a9aac0a542effa5ca71840a68bf38`。来源：[AI 自主探索系统重构总架构](../EXPLORATION-V2-ARCHITECTURE.md)。纪律：[EXPLORE-COMMON](EXPLORE-COMMON.md)（用户已确认：取消 ReactFlow 假 DAG 画布、`deliveryPolicy.autoIngestToItems` 默认 `true`、证据门控蓝图记忆 + 漂移降级替代 3× Shadow Run）。同波次文件边界零交集，可并行派发多 worktree 执行：
+
+| 波次 | 任务 | Worktree Slug | 前置 | 提示词 |
+|---|---|---|---|---|
+| 1A | [EXPLORE-CORE-001](EXPLORE-CORE-001.md) | `explore-core` | 无 | [提示词](EXPLORE-CORE-001.prompt.md) |
+| 1B | [EXPLORE-PREFILTER-001](EXPLORE-PREFILTER-001.md) | `explore-prefilter` | 无 | [提示词](EXPLORE-PREFILTER-001.prompt.md) |
+| 2A | [EXPLORE-PLANNER-001](EXPLORE-PLANNER-001.md) | `explore-planner` | CORE、PREFILTER | [提示词](EXPLORE-PLANNER-001.prompt.md) |
+| 2B | [EXPLORE-ENGINE-001](EXPLORE-ENGINE-001.md) | `explore-engine` | CORE、PREFILTER | [提示词](EXPLORE-ENGINE-001.prompt.md) |
+| 2C | [EXPLORE-DELIVERY-001](EXPLORE-DELIVERY-001.md) | `explore-delivery` | CORE | [提示词](EXPLORE-DELIVERY-001.prompt.md) |
+| 2D | [EXPLORE-QUEUE-001](EXPLORE-QUEUE-001.md) | `explore-queue` | CORE | [提示词](EXPLORE-QUEUE-001.prompt.md) |
+| 3A | [EXPLORE-API-001](EXPLORE-API-001.md) | `explore-api` | Wave 2 全部 4 项 | [提示词](EXPLORE-API-001.prompt.md) |
+| 3B | [EXPLORE-WEB-001](EXPLORE-WEB-001.md) | `explore-web` | CORE（按锁定契约可与 3A 并行） | [提示词](EXPLORE-WEB-001.prompt.md) |
+| 4A | [EXPLORE-RETIRE-001](EXPLORE-RETIRE-001.md) | `explore-retire` | Wave 3 全部 2 项 | [提示词](EXPLORE-RETIRE-001.prompt.md) |
+
 ## 2026-11-10 LOGIC 业务逻辑修复（处理链路；A 波 4 项已 merged，B 波 planned）
 
 来源：[业务逻辑复审 01](../LOGIC-REVIEW-01-PROCESSING.md)。纪律：[LOGIC-COMMON](LOGIC-COMMON.md)（在 REFACTOR-COMMON 之上，允许有意的行为变更，并要求回归测试）。

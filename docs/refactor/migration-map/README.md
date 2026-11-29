@@ -1,5 +1,11 @@
 # 后端迁移地图
 
+## 2026-11-29 AI 自主探索系统 V2 重构规划已就绪（EXPLORE 系列 4 波 9 项）
+
+基线 main `5a0819e6794a9aac0a542effa5ca71840a68bf38`。对现网 AI 自主探索系统（`crawlprofile` / `crawlworkflow` / `crawlstrategyruns` / `crawlfrontierruns` / `crawlfrontierllm` / `crawlfrontiernode` 合计 45,910 行后端 + 5,203 行前端双巨石）完成静态架构复审，确认了假 DAG 双轨割裂、静态四层树与盲打分 AI、探索产出 `ingestToItems=false` 信息孤岛、3× Shadow Run 低效盲猜、1 QPS 串行与全局内存熔断、动态 JS `Object` 泛滥等 7 项结构性缺陷。
+
+用户已拍板 3 项核心决策：① 彻底取消 ReactFlow 假 DAG 画布（`CrawlWorkflowStudio`）；② 探索产出默认 `autoIngestToItems=true` 经质量门控直通 `itemsingest` → `newspipeline`；③ 按仓库规范拆分 4 波次 9 个零冲突并行任务。总架构与锁定 API/SSE 契约见 [EXPLORATION-V2-ARCHITECTURE](EXPLORATION-V2-ARCHITECTURE.md)，通用纪律见 [EXPLORE-COMMON](tasks/EXPLORE-COMMON.md)，全部任务与提示词索引见 [任务索引](tasks/README.md)。本轮仅落盘规划与执行提示词，未修改业务代码、未部署。
+
 ## 2026-11-10 LOGIC 业务逻辑修复 A 波已合入 main
 
 基线 main `84dae568`。用户要求合并 LOGIC 系列 A 波 4 个 Ready PR，均以 merge commit 合入 main，最终 main `aabe588c`：
