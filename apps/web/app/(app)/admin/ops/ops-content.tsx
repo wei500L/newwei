@@ -65,6 +65,13 @@ export function OpsContent() {
       permission: "crawl.read",
     },
     {
+      key: "exploration",
+      title: t("exploration.title"),
+      description: t("exploration.entryDescription"),
+      href: "/admin/ops/exploration",
+      permission: "crawl.read",
+    },
+    {
       key: "news-sources",
       title: t("ops.links.newsSources.title"),
       description: t("ops.links.newsSources.description"),

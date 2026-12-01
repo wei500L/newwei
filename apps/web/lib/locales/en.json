@@ -12343,5 +12343,236 @@
         }
       }
     }
+  },
+  "exploration": {
+    "title": "AI Exploration",
+    "subtitle": "Goal-driven autonomous exploration: seed URLs + goal prompt + budget guardrails, with a live AI reasoning timeline and evidence-gated site memory.",
+    "entryDescription": "Goal-driven autonomous exploration console with live AI reasoning, site blueprint memory, and article delivery into the news pipeline.",
+    "newRun": "New AI exploration",
+    "tabs": {
+      "runs": "Runs",
+      "missions": "Missions",
+      "blueprints": "Blueprint memory"
+    },
+    "kpi": {
+      "totalRuns": "Total runs",
+      "activeRuns": "Active runs",
+      "deliveredArticles": "Articles delivered",
+      "pagesFetched": "Pages fetched"
+    },
+    "mode": {
+      "production": "Production",
+      "dry_run": "Dry run",
+      "replay": "Replay"
+    },
+    "status": {
+      "pending": "Pending",
+      "planning": "Planning",
+      "exploring": "Exploring",
+      "reflecting": "Reflecting",
+      "completed": "Completed",
+      "failed": "Failed",
+      "canceled": "Canceled",
+      "budget_exhausted": "Budget exhausted",
+      "paused": "Paused",
+      "budgetExhaustedTitle": "Budget exhausted",
+      "budgetExhaustedDescription": "The run stopped because it reached a budget guardrail. Increase the budget or narrow the goal to continue."
+    },
+    "actions": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "cancel": "Cancel run",
+      "retryFailed": "Retry failed nodes",
+      "run": "Run"
+    },
+    "runs": {
+      "columns": {
+        "id": "Run",
+        "mode": "Mode",
+        "status": "Status",
+        "articles": "Articles",
+        "pages": "Pages",
+        "action": "Action"
+      },
+      "empty": "No exploration runs yet."
+    },
+    "missions": {
+      "columns": {
+        "goal": "Goal",
+        "active": "Active",
+        "lastRun": "Last run",
+        "action": "Action"
+      },
+      "active": "Active",
+      "inactive": "Inactive",
+      "empty": "No missions yet.",
+      "runStarted": "Mission run started"
+    },
+    "launcher": {
+      "title": "New AI exploration",
+      "seedUrls": {
+        "label": "Seed URLs",
+        "placeholder": "One URL per line"
+      },
+      "goal": {
+        "label": "Exploration goal",
+        "placeholder": "Describe what to find, e.g. Chinese tech news about AI chips"
+      },
+      "keywords": {
+        "label": "Topic keywords",
+        "placeholder": "Comma separated, optional"
+      },
+      "budget": {
+        "label": "Budget preset"
+      },
+      "presets": {
+        "light": {
+          "label": "Light probe (10 pages)"
+        },
+        "standard": {
+          "label": "Standard (40 pages)"
+        },
+        "deep": {
+          "label": "Deep exploration (120 pages)"
+        }
+      },
+      "advanced": "Advanced guardrails",
+      "advancedFields": {
+        "maxPages": "Max pages",
+        "maxDepth": "Max depth",
+        "maxLlmCalls": "Max LLM calls",
+        "maxTokens": "Max tokens",
+        "maxConcurrency": "Max concurrency",
+        "timeBudgetSeconds": "Time budget (s)"
+      },
+      "autoIngest": {
+        "label": "Automatically ingest qualified articles into the news pipeline",
+        "help": "Qualified articles are delivered into itemsingest then newspipeline by default."
+      },
+      "dryRun": "Dry run",
+      "startRun": "Start exploration",
+      "created": "Exploration run created",
+      "validation": {
+        "seedUrls": "Add at least one seed URL.",
+        "goal": "Describe the exploration goal."
+      }
+    },
+    "runDetail": {
+      "title": "Run detail",
+      "mode": "Mode",
+      "status": "Status",
+      "goal": "Goal",
+      "stopReason": "Stop reason",
+      "budget": {
+        "pages": "Pages",
+        "llmCalls": "LLM calls",
+        "tokens": "Tokens"
+      },
+      "tabs": {
+        "reasoning": "AI reasoning",
+        "nodes": "Frontier nodes",
+        "articles": "Discovered articles"
+      },
+      "reasoning": {
+        "empty": "No reasoning steps yet.",
+        "meta": "{{tokens}} tokens · {{latency}} ms"
+      }
+    },
+    "step": {
+      "phase": {
+        "observe": "Observe",
+        "plan": "Plan",
+        "act": "Act",
+        "reflect": "Reflect",
+        "deliver": "Deliver"
+      },
+      "action": {
+        "continue": "Continue",
+        "focus_articles": "Focus articles",
+        "expand_hubs": "Expand hubs",
+        "backoff_challenge": "Backoff challenge",
+        "stop_saturated": "Stop (saturated)"
+      },
+      "source": {
+        "ai": "AI",
+        "heuristic_fallback": "Heuristic fallback",
+        "rule": "Rule"
+      }
+    },
+    "nodes": {
+      "columns": {
+        "url": "URL",
+        "kind": "Kind",
+        "status": "Status",
+        "source": "Decision source",
+        "confidence": "Confidence",
+        "cluster": "Cluster",
+        "problem": "Problem"
+      },
+      "kind": {
+        "seed": "Seed",
+        "hub": "Hub",
+        "list": "List",
+        "article": "Article"
+      },
+      "status": {
+        "queued": "Queued",
+        "completed": "Completed",
+        "failed": "Failed",
+        "skipped": "Skipped"
+      },
+      "filters": {
+        "status": "Status",
+        "kind": "Kind",
+        "problemsOnly": "Problems only",
+        "search": "Search",
+        "searchPlaceholder": "URL, title or cluster",
+        "all": "All"
+      },
+      "problem": "Problem",
+      "total": "{{count}} nodes",
+      "empty": "No nodes discovered."
+    },
+    "articles": {
+      "columns": {
+        "title": "Title",
+        "quality": "Quality",
+        "status": "Delivery",
+        "action": "Action"
+      },
+      "status": {
+        "delivered": "Delivered",
+        "notDelivered": "Not delivered",
+        "rejected": "Rejected"
+      },
+      "openItem": "Open item",
+      "manualDeliver": "Deliver manually",
+      "empty": "No articles discovered yet."
+    },
+    "blueprints": {
+      "title": "Site blueprint memory",
+      "detailTitle": "Blueprint versions",
+      "columns": {
+        "host": "Site",
+        "status": "Status",
+        "reliability": "Reliability",
+        "candidate": "Candidate",
+        "action": "Action"
+      },
+      "status": {
+        "active": "Active",
+        "candidate": "Candidate",
+        "degraded": "Degraded"
+      },
+      "driftWarning": "Drift detected",
+      "candidateHint": "Candidate v{{version}}",
+      "reliabilityValue": "Reliability {{percent}}%",
+      "approve": "Approve",
+      "rollback": "Rollback",
+      "empty": "No site blueprints learned yet."
+    },
+    "errors": {
+      "loadFailed": "Failed to load exploration data."
+    }
   }
 }
