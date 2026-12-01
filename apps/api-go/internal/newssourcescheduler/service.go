@@ -79,6 +79,10 @@ type Options struct {
 	TrustProxy      string
 	Now             func() time.Time
 	Random          func() float64
+	// Exploration optionally starts an Exploration V2 run for a source whose
+	// config carries a non-empty explorationMissionId. When nil, dispatch uses
+	// the legacy crawl path unchanged.
+	Exploration ExplorationStarter
 }
 
 // Service owns the scheduler, the shared dispatch body and the four operations
@@ -93,6 +97,9 @@ type Service struct {
 	items      itemsPort
 	pipeline   pipelinePort
 	crawlTasks crawlTaskRetryPort
+	// exploration optionally starts an Exploration V2 run instead of the legacy
+	// crawl path when a source config carries an explorationMissionId.
+	exploration ExplorationStarter
 
 	settings        Settings
 	crawlDefaults   CrawlDefaults
@@ -156,6 +163,7 @@ func New(options Options) *Service {
 		items:           options.Items,
 		pipeline:        options.Pipeline,
 		crawlTasks:      options.CrawlTasks,
+		exploration:     options.Exploration,
 		crawlDefaults:   defaults,
 		settings:        options.Settings,
 		scheduleEnabled: options.ScheduleEnabled,

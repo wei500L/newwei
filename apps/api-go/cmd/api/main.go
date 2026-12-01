@@ -451,6 +451,20 @@ func run() error {
 	}
 	itemsIngestService := buildItemsIngestService(cfg, sharedDB, redisClient, mongoClient.Database())
 
+	// Exploration V2: the REST + SSE API and the BullMQ worker share one
+	// engine.Runner; the news-source scheduler below may start opt-in V2 runs.
+	explorationRunner, err := wireExplorationHTTP(gateway, cfg, sharedDB, redisClient, mongoClient.Database(), authenticator, itemsIngestService)
+	if err != nil {
+		return err
+	}
+	explorationWorker, err := wireExplorationWorker(cfg, redisClient, explorationRunner)
+	if err != nil {
+		return err
+	}
+	if explorationWorker != nil {
+		closers.push(func(ctx context.Context) error { return explorationWorker.Close(ctx) })
+	}
+
 	newsSourceScheduler, err := wireNewsSourceScheduler(
 		gateway, cfg, sharedDB, redisClient, authenticator,
 		itemsIngestService, crawlTaskService, mongoClient,
@@ -459,6 +473,7 @@ func run() error {
 		return err
 	}
 	if newsSourceScheduler != nil {
+		newsSourceScheduler.UseExploration(explorationRunner)
 		closers.push(func(ctx context.Context) error { return newsSourceScheduler.Close(ctx) })
 	}
 

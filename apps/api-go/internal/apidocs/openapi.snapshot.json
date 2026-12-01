@@ -16107,12 +16107,921 @@
           }
         }
       }
+    },
+    "/api/admin/exploration/missions": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_listMissions",
+        "x-handler": "internal/exploration/api/handler.go#listMissions",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_createMission",
+        "x-handler": "internal/exploration/api/handler.go#createMission",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/missions/{id}": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_getMission",
+        "x-handler": "internal/exploration/api/handler.go#getMission",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_updateMission",
+        "x-handler": "internal/exploration/api/handler.go#updateMission",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_deleteMission",
+        "x-handler": "internal/exploration/api/handler.go#deleteMission",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "204": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/missions/{id}/run": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_triggerMissionRun",
+        "x-handler": "internal/exploration/api/handler.go#triggerMissionRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_createAdHocRun",
+        "x-handler": "internal/exploration/api/handler.go#createAdHocRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_listRuns",
+        "x-handler": "internal/exploration/api/handler.go#listRuns",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_getRun",
+        "x-handler": "internal/exploration/api/handler.go#getRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/nodes": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_listRunNodes",
+        "x-handler": "internal/exploration/api/handler.go#listRunNodes",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/steps": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_listRunSteps",
+        "x-handler": "internal/exploration/api/handler.go#listRunSteps",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/stream": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_streamRun",
+        "x-handler": "internal/exploration/api/handler.go#streamRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/pause": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_pauseRun",
+        "x-handler": "internal/exploration/api/handler.go#pauseRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/resume": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_resumeRun",
+        "x-handler": "internal/exploration/api/handler.go#resumeRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/cancel": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_cancelRun",
+        "x-handler": "internal/exploration/api/handler.go#cancelRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/runs/{id}/retry-failed": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_retryFailedRun",
+        "x-handler": "internal/exploration/api/handler.go#retryFailedRun",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/nodes/{id}/deliver": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_deliverNode",
+        "x-handler": "internal/exploration/api/handler.go#deliverNode",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write",
+          "items.write"
+        ],
+        "x-permissions-mode": "all",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/blueprints": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_listBlueprints",
+        "x-handler": "internal/exploration/api/handler.go#listBlueprints",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_createBlueprint",
+        "x-handler": "internal/exploration/api/handler.go#createBlueprint",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/blueprints/{id}": {
+      "get": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_getBlueprint",
+        "x-handler": "internal/exploration/api/handler.go#getBlueprint",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.read"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_updateBlueprint",
+        "x-handler": "internal/exploration/api/handler.go#updateBlueprint",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/blueprints/{id}/versions/{version}/approve": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_approveBlueprintVersion",
+        "x-handler": "internal/exploration/api/handler.go#approveBlueprintVersion",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
+    },
+    "/api/admin/exploration/blueprints/{id}/versions/{version}/rollback": {
+      "post": {
+        "tags": [
+          "ExplorationController"
+        ],
+        "operationId": "ExplorationController_rollbackBlueprintVersion",
+        "x-handler": "internal/exploration/api/handler.go#rollbackBlueprintVersion",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-permissions": [
+          "crawl.write"
+        ],
+        "x-permissions-mode": "any",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "x-response-schema": "unresolved"
+          },
+          "400": {
+            "description": "Bad Request (validation)",
+            "x-response-schema": "unresolved"
+          },
+          "401": {
+            "description": "Unauthorized (JWT missing/invalid)",
+            "x-response-schema": "unresolved"
+          },
+          "403": {
+            "description": "Forbidden (fail-closed permission guard)",
+            "x-response-schema": "unresolved"
+          },
+          "404": {
+            "description": "Not Found (missing or cross-tenant)",
+            "x-response-schema": "unresolved"
+          }
+        }
+      }
     }
   },
   "x-scan-meta": {
-    "controllerCount": 71,
-    "endpointCount": 370,
-    "openApiPathCount": 294,
+    "controllerCount": 72,
+    "endpointCount": 393,
+    "openApiPathCount": 311,
     "skippedMultiMethodHandlers": 0,
     "globalPrefix": "api",
     "excludedFromGlobalPrefix": "admin/queues*"
