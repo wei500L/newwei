@@ -4,7 +4,7 @@
 
 ## 任务记录
 
-- 状态：`pr_open`（PR [#195](https://github.com/wei500L/newwei/pull/195) Ready，普通 CI 全绿，待合入）。
+- 状态：`merged`；[#195](https://github.com/wei500L/newwei/pull/195) → merge `9e8dc489ebbd60f56324e8687931945dbf066007`（2026-12-01）；最终分支 head `41b5c4523e4c` 普通 CI [46722911650](https://github.com/wei500L/newwei/actions/runs/46722911650) 4 主 job 全 success（2 regen skipped 不算通过）。
 - 规划基线：`origin/main = 5a0819e6794a9aac0a542effa5ca71840a68bf38`；规划时间：2026-11-29。
 - 波次：Wave 3B（按总架构第三节锁定契约，可与 `EXPLORE-API-001` 完全并行，零文件冲突）。
 - 前置：`EXPLORE-CORE-001`（或直接基于锁定契约与 Wave 3A 并行）。

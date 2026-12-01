@@ -43,6 +43,7 @@
 **禁止触碰**：`apps/web/**`、`apps/api-go/internal/crawlfrontier*`（留待 Wave 4 统一清理）。
 
 ## 交付检查
-- 逐字段核对 `dto.go` 与 `EXPLORATION-V2-ARCHITECTURE.md` 第三节 JSON 契约 100% 一致。
+- **对齐已合入前端契约**：先核对已合入 `main` 的 `apps/web/app/(app)/admin/ops/exploration/{exploration.types.ts,exploration-api.ts,use-run-stream.ts}`，确保 `dto.go` 与 `sse.go` 的全部字段名、路径、查询参数与 SSE 事件载荷（`step` / `state` / `done`）与前端 100% 逐字段匹配。
+- **Worker 适配提示**：`engine.Runner.ExecuteStep` 返回 `(domain.StepTickResult, error)` 而 `queue.StepExecutor.ExecuteStep` 返回 `error`，在 `cmd/api/exploration.go` 用一个 4 行轻量适配器转发即可，无需改动 `engine` 或 `queue` 包。
 - 静态检查 `main.go` 启动与优雅关闭链路、权限矩阵和 OpenAPI 路径集合完全匹配。
 - `gofmt -w` 格式化并推 Ready PR，记录普通 CI 精确 `headSha` 并更新 `tasks/EXPLORE-API-001.md`。

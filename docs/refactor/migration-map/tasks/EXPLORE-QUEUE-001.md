@@ -4,7 +4,7 @@
 
 ## 任务记录
 
-- 状态：`pr_open`（Ready PR #192 已提交，等待合并）。
+- 状态：`merged`；[#192](https://github.com/wei500L/newwei/pull/192) → merge `d1087bd1a9c2b079e69f6242708bce40472e6a86`（2026-12-01）；最终分支 head `b6b648a2c133` 普通 CI [46719756141](https://github.com/wei500L/newwei/actions/runs/46719756141) 4 主 job 全 success（2 regen skipped 不算通过）。
 - 规划基线：`origin/main = 5a0819e6794a9aac0a542effa5ca71840a68bf38`；规划时间：2026-11-29。
 - 波次：Wave 2D（与 `EXPLORE-PLANNER-001`、`EXPLORE-ENGINE-001`、`EXPLORE-DELIVERY-001` 4 路并行，零文件冲突）。
 - 前置：`EXPLORE-CORE-001`。

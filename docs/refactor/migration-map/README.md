@@ -1,5 +1,17 @@
 # 后端迁移地图
 
+## 2026-12-01 EXPLORE AI 自主探索 V2 Wave 2 + 3B 已合入 main（#191–#195，总计 7/9 完成）
+
+基线 main `9e8dc489ebbd60f56324e8687931945dbf066007`。Wave 2 全部 4 项后端核心包与 Wave 3B 前端新探索台（零文件交集）均以 merge commit 合入 main：
+
+- [EXPLORE-PLANNER-001](tasks/EXPLORE-PLANNER-001.md)：[#191](https://github.com/wei500L/newwei/pull/191) → merge `073fdcaf7cac`；head `0025e18cbd2b` 普通 CI [46719513820](https://github.com/wei500L/newwei/actions/runs/46719513820) 4 主 job 全 success。
+- [EXPLORE-QUEUE-001](tasks/EXPLORE-QUEUE-001.md)：[#192](https://github.com/wei500L/newwei/pull/192) → merge `d1087bd1a9c2`；head `b6b648a2c133` 普通 CI [46719756141](https://github.com/wei500L/newwei/actions/runs/46719756141) 4 主 job 全 success。
+- [EXPLORE-DELIVERY-001](tasks/EXPLORE-DELIVERY-001.md)：[#193](https://github.com/wei500L/newwei/pull/193) → merge `45586e98e825`；head `e81a4f61cb9a` 普通 CI [46720522604](https://github.com/wei500L/newwei/actions/runs/46720522604) 4 主 job 全 success。
+- [EXPLORE-ENGINE-001](tasks/EXPLORE-ENGINE-001.md)：[#194](https://github.com/wei500L/newwei/pull/194) → merge `6a9eea553eea`；head `7d4ee85367dc` 普通 CI [46721018352](https://github.com/wei500L/newwei/actions/runs/46721018352) 4 主 job 全 success。
+- [EXPLORE-WEB-001](tasks/EXPLORE-WEB-001.md)：[#195](https://github.com/wei500L/newwei/pull/195) → merge `9e8dc489ebbd`；head `41b5c4523e4c` 普通 CI [46722911650](https://github.com/wei500L/newwei/actions/runs/46722911650) 4 主 job 全 success。
+
+当前仅剩两项串行收尾：**Wave 3A（[EXPLORE-API-001](tasks/EXPLORE-API-001.md)）**（REST+SSE 网关接线、Worker 启动与契约对齐）→ **Wave 4A（[EXPLORE-RETIRE-001](tasks/EXPLORE-RETIRE-001.md)）**（旧 45.9k 行后端与 5.2k 行前端退场）。
+
 ## 2026-12-01 EXPLORE AI 自主探索 V2 Wave 1 已合入 main（#189、#190）
 
 基线 main `d320b9a5d15f7f6b500e7fefb382fd0323fced40`。Wave 1 两项经复审收口后均以 merge commit 合入 main：
