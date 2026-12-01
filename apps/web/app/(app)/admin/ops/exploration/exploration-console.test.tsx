@@ -217,14 +217,12 @@ describe("ExplorationConsole", () => {
     apiMock.delete.mockReset();
   });
 
-  it("defaults auto-ingest on and issues a dry run plus a production run", async () => {
+  it("defaults auto-ingest on and issues a dry run", async () => {
     mockRunsApi({ runs: [], detailById: {} });
-    let created = 0;
     apiMock.post.mockImplementation((url: string, body?: unknown) => {
       if (url === "admin/exploration/runs") {
         const mode = (body as CreateAdHocRunRequest).mode;
-        created += 1;
-        return Promise.resolve({ data: makeRun({ id: `run-new-${created}`, mode }) });
+        return Promise.resolve({ data: makeRun({ id: "run-new-dry", mode }) });
       }
       return Promise.resolve({ data: {} });
     });
@@ -255,6 +253,30 @@ describe("ExplorationConsole", () => {
     expect(dryRunBody.mode).toBe(ExplorationRunMode.DryRun);
     expect(dryRunBody.deliveryPolicy?.autoIngestToItems).toBe(true);
     expect(dryRunBody.seedUrls).toEqual(["https://news.example.com", "https://tech.example.com"]);
+  });
+
+  it("starts a production run", async () => {
+    mockRunsApi({ runs: [], detailById: {} });
+    apiMock.post.mockImplementation((url: string, body?: unknown) => {
+      if (url === "admin/exploration/runs") {
+        const mode = (body as CreateAdHocRunRequest).mode;
+        return Promise.resolve({ data: makeRun({ id: "run-new-prod", mode }) });
+      }
+      return Promise.resolve({ data: {} });
+    });
+
+    renderWithProviders(<ExplorationConsole />);
+    await screen.findByText("AI Exploration");
+
+    fireEvent.click(screen.getByRole("button", { name: /new ai exploration/i }));
+    await screen.findByRole("switch", { name: /automatically ingest/i });
+
+    fireEvent.change(screen.getByPlaceholderText("One URL per line"), {
+      target: { value: "https://news.example.com" },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/describe what to find/i), {
+      target: { value: "Find AI chip news" },
+    });
 
     fireEvent.click(screen.getByRole("button", { name: /start exploration/i }));
 
