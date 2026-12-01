@@ -12342,5 +12342,236 @@
         }
       }
     }
+  },
+  "exploration": {
+    "title": "AI 自主探索",
+    "subtitle": "目标驱动的自主探索：种子 URL + 探索目标提示词 + 预算护栏，并提供实时 AI 推理时间线与证据门控的站点记忆。",
+    "entryDescription": "目标驱动的自主探索控制台，提供实时 AI 推理、站点蓝图记忆，以及将文章送入新闻流水线。",
+    "newRun": "新建 AI 探索",
+    "tabs": {
+      "runs": "运行记录",
+      "missions": "探索任务",
+      "blueprints": "站点蓝图记忆"
+    },
+    "kpi": {
+      "totalRuns": "运行总数",
+      "activeRuns": "进行中",
+      "deliveredArticles": "已入库文章",
+      "pagesFetched": "已抓取页面"
+    },
+    "mode": {
+      "production": "正式探索",
+      "dry_run": "干跑试探",
+      "replay": "重放"
+    },
+    "status": {
+      "pending": "等待中",
+      "planning": "规划中",
+      "exploring": "探索中",
+      "reflecting": "反思中",
+      "completed": "已完成",
+      "failed": "失败",
+      "canceled": "已取消",
+      "budget_exhausted": "预算耗尽",
+      "paused": "已暂停",
+      "budgetExhaustedTitle": "预算耗尽",
+      "budgetExhaustedDescription": "本次运行因触及预算护栏而停止。可提高预算或收窄目标后重试。"
+    },
+    "actions": {
+      "pause": "暂停",
+      "resume": "恢复",
+      "cancel": "取消运行",
+      "retryFailed": "重试失败节点",
+      "run": "运行"
+    },
+    "runs": {
+      "columns": {
+        "id": "运行",
+        "mode": "模式",
+        "status": "状态",
+        "articles": "文章",
+        "pages": "页面",
+        "action": "操作"
+      },
+      "empty": "暂无探索运行记录。"
+    },
+    "missions": {
+      "columns": {
+        "goal": "目标",
+        "active": "启用",
+        "lastRun": "最近运行",
+        "action": "操作"
+      },
+      "active": "已启用",
+      "inactive": "已停用",
+      "empty": "暂无探索任务。",
+      "runStarted": "探索任务已启动"
+    },
+    "launcher": {
+      "title": "新建 AI 探索",
+      "seedUrls": {
+        "label": "种子 URL",
+        "placeholder": "每行一个 URL"
+      },
+      "goal": {
+        "label": "探索目标",
+        "placeholder": "描述希望找到的内容，例如：关于 AI 芯片的中文科技新闻"
+      },
+      "keywords": {
+        "label": "主题关键词",
+        "placeholder": "逗号分隔，可选"
+      },
+      "budget": {
+        "label": "预算预设"
+      },
+      "presets": {
+        "light": {
+          "label": "轻量试探（10 页）"
+        },
+        "standard": {
+          "label": "标准采集（40 页）"
+        },
+        "deep": {
+          "label": "深度探索（120 页）"
+        }
+      },
+      "advanced": "高级护栏",
+      "advancedFields": {
+        "maxPages": "最大页数",
+        "maxDepth": "最大深度",
+        "maxLlmCalls": "最大 LLM 次数",
+        "maxTokens": "最大 Token",
+        "maxConcurrency": "最大并发",
+        "timeBudgetSeconds": "时间预算（秒）"
+      },
+      "autoIngest": {
+        "label": "达标文章自动送入新闻流水线",
+        "help": "默认将达标文章送入 itemsingest → newspipeline。"
+      },
+      "dryRun": "干跑试探",
+      "startRun": "启动正式探索",
+      "created": "已创建探索运行",
+      "validation": {
+        "seedUrls": "请至少填写一个种子 URL。",
+        "goal": "请填写探索目标。"
+      }
+    },
+    "runDetail": {
+      "title": "运行详情",
+      "mode": "模式",
+      "status": "状态",
+      "goal": "目标",
+      "stopReason": "停止原因",
+      "budget": {
+        "pages": "页面",
+        "llmCalls": "LLM 次数",
+        "tokens": "Token"
+      },
+      "tabs": {
+        "reasoning": "AI 推理",
+        "nodes": "探索节点",
+        "articles": "已发现文章"
+      },
+      "reasoning": {
+        "empty": "暂无推理步骤。",
+        "meta": "{{tokens}} Token · {{latency}} ms"
+      }
+    },
+    "step": {
+      "phase": {
+        "observe": "观察",
+        "plan": "规划",
+        "act": "行动",
+        "reflect": "反思",
+        "deliver": "交付"
+      },
+      "action": {
+        "continue": "继续",
+        "focus_articles": "聚焦文章",
+        "expand_hubs": "扩展枢纽",
+        "backoff_challenge": "退避反爬",
+        "stop_saturated": "停止（已饱和）"
+      },
+      "source": {
+        "ai": "AI",
+        "heuristic_fallback": "启发式回退",
+        "rule": "规则"
+      }
+    },
+    "nodes": {
+      "columns": {
+        "url": "URL",
+        "kind": "类型",
+        "status": "状态",
+        "source": "决策来源",
+        "confidence": "置信度",
+        "cluster": "链接簇",
+        "problem": "问题"
+      },
+      "kind": {
+        "seed": "种子",
+        "hub": "枢纽",
+        "list": "列表",
+        "article": "文章"
+      },
+      "status": {
+        "queued": "排队中",
+        "completed": "已完成",
+        "failed": "失败",
+        "skipped": "已跳过"
+      },
+      "filters": {
+        "status": "状态",
+        "kind": "类型",
+        "problemsOnly": "仅问题节点",
+        "search": "搜索",
+        "searchPlaceholder": "URL、标题或链接簇",
+        "all": "全部"
+      },
+      "problem": "问题",
+      "total": "{{count}} 个节点",
+      "empty": "尚未发现节点。"
+    },
+    "articles": {
+      "columns": {
+        "title": "标题",
+        "quality": "正文质量",
+        "status": "入库状态",
+        "action": "操作"
+      },
+      "status": {
+        "delivered": "已入库",
+        "notDelivered": "未入库",
+        "rejected": "已拒绝"
+      },
+      "openItem": "打开条目",
+      "manualDeliver": "手动入库",
+      "empty": "尚未发现文章。"
+    },
+    "blueprints": {
+      "title": "站点蓝图记忆",
+      "detailTitle": "蓝图版本",
+      "columns": {
+        "host": "站点",
+        "status": "状态",
+        "reliability": "可靠度",
+        "candidate": "候选版本",
+        "action": "操作"
+      },
+      "status": {
+        "active": "生效中",
+        "candidate": "候选",
+        "degraded": "已降级"
+      },
+      "driftWarning": "检测到站点漂移",
+      "candidateHint": "候选 v{{version}}",
+      "reliabilityValue": "可靠度 {{percent}}%",
+      "approve": "批准晋升",
+      "rollback": "回滚",
+      "empty": "尚未学习到站点蓝图。"
+    },
+    "errors": {
+      "loadFailed": "加载探索数据失败。"
+    }
   }
 }
