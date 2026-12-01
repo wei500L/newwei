@@ -1,5 +1,14 @@
 # 后端迁移地图
 
+## 2026-12-01 EXPLORE AI 自主探索 V2 Wave 1 已合入 main（#189、#190）
+
+基线 main `d320b9a5d15f7f6b500e7fefb382fd0323fced40`。Wave 1 两项经复审收口后均以 merge commit 合入 main：
+
+- [EXPLORE-PREFILTER-001](tasks/EXPLORE-PREFILTER-001.md)：[#189](https://github.com/wei500L/newwei/pull/189) → merge `6a2629243eca3a5ca5094f22562b85464e3e099a`；分支 head `39fa70d0db7c` 普通 CI [46316504080](https://github.com/wei500L/newwei/actions/runs/46316504080) 4 主 job 全 success（2 regen skipped 不算通过）。
+- [EXPLORE-CORE-001](tasks/EXPLORE-CORE-001.md)：[#190](https://github.com/wei500L/newwei/pull/190) → merge `d320b9a5d15f7f6b500e7fefb382fd0323fced40`；分支 head `217dc2150166` 普通 CI [46317969380](https://github.com/wei500L/newwei/actions/runs/46317969380) 4 主 job 全 success（2 regen skipped 不算通过）。
+
+Wave 2 全部 4 项（`PLANNER`/`ENGINE`/`DELIVERY`/`QUEUE`）与前端 `EXPLORE-WEB-001`（Wave 3B）前置已全部满足，可 5 路并行派发，详见 [EXPLORATION-V2-ARCHITECTURE](EXPLORATION-V2-ARCHITECTURE.md) 与 [任务索引](tasks/README.md)。
+
 ## 2026-11-29 AI 自主探索系统 V2 重构规划已就绪（EXPLORE 系列 4 波 9 项）
 
 基线 main `5a0819e6794a9aac0a542effa5ca71840a68bf38`。对现网 AI 自主探索系统（`crawlprofile` / `crawlworkflow` / `crawlstrategyruns` / `crawlfrontierruns` / `crawlfrontierllm` / `crawlfrontiernode` 合计 45,910 行后端 + 5,203 行前端双巨石）完成静态架构复审，确认了假 DAG 双轨割裂、静态四层树与盲打分 AI、探索产出 `ingestToItems=false` 信息孤岛、3× Shadow Run 低效盲猜、1 QPS 串行与全局内存熔断、动态 JS `Object` 泛滥等 7 项结构性缺陷。

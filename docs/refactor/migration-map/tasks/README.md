@@ -1,20 +1,22 @@
 # 任务认领与历史恢复索引
 
-## 2026-11-29 EXPLORE AI 自主探索系统 V2 重构（4 波次 9 项，全部 planned）
+## 2026-11-29 EXPLORE AI 自主探索系统 V2 重构（4 波次 9 项；Wave 1 已 merged，Wave 2 + 3B 可并发开工）
 
-基线 main `5a0819e6794a9aac0a542effa5ca71840a68bf38`。来源：[AI 自主探索系统重构总架构](../EXPLORATION-V2-ARCHITECTURE.md)。纪律：[EXPLORE-COMMON](EXPLORE-COMMON.md)（用户已确认：取消 ReactFlow 假 DAG 画布、`deliveryPolicy.autoIngestToItems` 默认 `true`、证据门控蓝图记忆 + 漂移降级替代 3× Shadow Run）。同波次文件边界零交集，可并行派发多 worktree 执行：
+基线 main `d320b9a5d15f7f6b500e7fefb382fd0323fced40`。来源：[AI 自主探索系统重构总架构](../EXPLORATION-V2-ARCHITECTURE.md)。纪律：[EXPLORE-COMMON](EXPLORE-COMMON.md)（用户已确认：取消 ReactFlow 假 DAG 画布、`deliveryPolicy.autoIngestToItems` 默认 `true`、证据门控蓝图记忆 + 漂移降级替代 3× Shadow Run）。
 
-| 波次 | 任务 | Worktree Slug | 前置 | 提示词 |
-|---|---|---|---|---|
-| 1A | [EXPLORE-CORE-001](EXPLORE-CORE-001.md) | `explore-core` | 无 | [提示词](EXPLORE-CORE-001.prompt.md) |
-| 1B | [EXPLORE-PREFILTER-001](EXPLORE-PREFILTER-001.md) | `explore-prefilter` | 无 | [提示词](EXPLORE-PREFILTER-001.prompt.md) |
-| 2A | [EXPLORE-PLANNER-001](EXPLORE-PLANNER-001.md) | `explore-planner` | CORE、PREFILTER | [提示词](EXPLORE-PLANNER-001.prompt.md) |
-| 2B | [EXPLORE-ENGINE-001](EXPLORE-ENGINE-001.md) | `explore-engine` | CORE、PREFILTER | [提示词](EXPLORE-ENGINE-001.prompt.md) |
-| 2C | [EXPLORE-DELIVERY-001](EXPLORE-DELIVERY-001.md) | `explore-delivery` | CORE | [提示词](EXPLORE-DELIVERY-001.prompt.md) |
-| 2D | [EXPLORE-QUEUE-001](EXPLORE-QUEUE-001.md) | `explore-queue` | CORE | [提示词](EXPLORE-QUEUE-001.prompt.md) |
-| 3A | [EXPLORE-API-001](EXPLORE-API-001.md) | `explore-api` | Wave 2 全部 4 项 | [提示词](EXPLORE-API-001.prompt.md) |
-| 3B | [EXPLORE-WEB-001](EXPLORE-WEB-001.md) | `explore-web` | CORE（按锁定契约可与 3A 并行） | [提示词](EXPLORE-WEB-001.prompt.md) |
-| 4A | [EXPLORE-RETIRE-001](EXPLORE-RETIRE-001.md) | `explore-retire` | Wave 3 全部 2 项 | [提示词](EXPLORE-RETIRE-001.prompt.md) |
+Wave 1 两项已于 2026-12-01 复审收口并合入 main：[#189](https://github.com/wei500L/newwei/pull/189) → `6a262924`（head `39fa70d0` CI `46316504080` success）、[#190](https://github.com/wei500L/newwei/pull/190) → `d320b9a5`（head `217dc215` CI `46317969380` success）。Wave 2 全部 4 项（`PLANNER`/`ENGINE`/`DELIVERY`/`QUEUE`）与前端 `EXPLORE-WEB-001`（Wave 3B）前置均已满足，可 5 路零冲突并行启动：
+
+| 波次 | 任务 | 状态 | Worktree Slug | 前置 | 提示词 |
+|---|---|---|---|---|---|
+| 1A | [EXPLORE-CORE-001](EXPLORE-CORE-001.md) | `merged` (#190) | `explore-core` | 无 | [提示词](EXPLORE-CORE-001.prompt.md) |
+| 1B | [EXPLORE-PREFILTER-001](EXPLORE-PREFILTER-001.md) | `merged` (#189) | `explore-prefilter` | 无 | [提示词](EXPLORE-PREFILTER-001.prompt.md) |
+| 2A | [EXPLORE-PLANNER-001](EXPLORE-PLANNER-001.md) | `planned` | `explore-planner` | CORE、PREFILTER（已满足） | [提示词](EXPLORE-PLANNER-001.prompt.md) |
+| 2B | [EXPLORE-ENGINE-001](EXPLORE-ENGINE-001.md) | `planned` | `explore-engine` | CORE、PREFILTER（已满足） | [提示词](EXPLORE-ENGINE-001.prompt.md) |
+| 2C | [EXPLORE-DELIVERY-001](EXPLORE-DELIVERY-001.md) | `planned` | `explore-delivery` | CORE（已满足） | [提示词](EXPLORE-DELIVERY-001.prompt.md) |
+| 2D | [EXPLORE-QUEUE-001](EXPLORE-QUEUE-001.md) | `planned` | `explore-queue` | CORE（已满足） | [提示词](EXPLORE-QUEUE-001.prompt.md) |
+| 3A | [EXPLORE-API-001](EXPLORE-API-001.md) | `planned` | `explore-api` | Wave 2 全部 4 项 | [提示词](EXPLORE-API-001.prompt.md) |
+| 3B | [EXPLORE-WEB-001](EXPLORE-WEB-001.md) | `planned` | `explore-web` | CORE（已满足，可提前与 Wave 2 并行） | [提示词](EXPLORE-WEB-001.prompt.md) |
+| 4A | [EXPLORE-RETIRE-001](EXPLORE-RETIRE-001.md) | `planned` | `explore-retire` | Wave 3 全部 2 项 | [提示词](EXPLORE-RETIRE-001.prompt.md) |
 
 ## 2026-11-10 LOGIC 业务逻辑修复（处理链路；A 波 4 项已 merged，B 波 planned）
 
