@@ -4,7 +4,7 @@
 
 ## 任务记录
 
-- 状态：`planned`（提示词已生成，未认领）。
+- 状态：`pr_open`（[PR #193](https://github.com/wei500L/newwei/pull/193) 待合并）。
 - 规划基线：`origin/main = 5a0819e6794a9aac0a542effa5ca71840a68bf38`；规划时间：2026-11-29。
 - 波次：Wave 2C（与 `EXPLORE-PLANNER-001`、`EXPLORE-ENGINE-001`、`EXPLORE-QUEUE-001` 4 路并行，零文件冲突）。
 - 前置：`EXPLORE-CORE-001`。
@@ -14,8 +14,12 @@
 
 ## 交付记录（编码窗口填写）
 
-- 分支 / PR / Ready：
-- 最终 head SHA：
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：
+- 分支 / PR / Ready：`codex/explore-delivery`；[PR #193](https://github.com/wei500L/newwei/pull/193)（Ready，非 draft）；worktree `/Users/oo/project/newwei-explore-delivery`。
+- 最终 head SHA（代码）：`a4678281493f8a483ecd5bb4f82d6a8b0475ff7b`（其后本交付记录为纯文档提交）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46718417162`，`conclusion=success`，`headSha=a4678281493f8a483ecd5bb4f82d6a8b0475ff7b`；`verify`（含 `Lint`、`Typecheck`、`Go tests (api-go gateway + vector-go)`、`Build`）、`vector-integration`、`api-go-user-settings-integration`、`globe-vendor` 均 success；`contract-baseline-regen`、`go-modules-regen` 为 skipped（不计通过）。
 - 实际范围 / 排除项：
+  - 仅新增 `apps/api-go/internal/exploration/delivery/quality.go`、`bridge.go`、`source_adapter.go`、`delivery_test.go`。
+  - 未触碰 `apps/api-go/internal/itemsingest/*`、`apps/api-go/internal/newssourcescheduler/*`、`apps/api-go/internal/crawlfrontier*`、`cmd/api/*`、`internal/httproute/*`、`apps/web/**`。
 - 剩余问题：
+  - 本机遵守禁令未运行 `go build`/`go test`/`go vet`/`pnpm test`/Docker/服务，运行证据以普通 CI 精确 head 为准；未连接真实 MySQL/Mongo/LiteLLM/Crawl4AI，未部署。
+  - Wave 3A/4 需把 `ItemsIngestBridge`、`NewsSourceTriggerAdapter` 接入 `cmd/api`/`internal/httproute`/`newssourcescheduler`，并替换旧 `CompileNewsSourceOverlay`。`ItemExistenceChecker` 为可选快路径（`itemsingest.Service` 未实现时，Create 仍按确定性 ExternalID 幂等去重）。
