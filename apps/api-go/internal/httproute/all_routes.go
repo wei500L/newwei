@@ -88,5 +88,6 @@ func AllRoutes() []Rule {
 	rules = WithVectorDiagnostics(rules)
 	rules = WithDocs(rules)
 	rules = WithCrawlFrontierWrites(rules)
+	rules = WithExploration(rules)
 	return WithQueueOps(rules)
 }

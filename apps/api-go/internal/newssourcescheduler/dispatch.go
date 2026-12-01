@@ -117,6 +117,15 @@ func (s *Service) dispatchSource(ctx context.Context, source *source, input disp
 		scheduledFor = *source.NextRunAt
 	}
 
+	// Exploration V2 opt-in: a source whose config carries an explorationMissionId
+	// runs the V2 engine instead of the legacy crawl dispatch. The starter is nil
+	// unless the composition root wired one, so this stays inert by default.
+	if s.exploration != nil {
+		if missionID := explorationMissionIDFromConfig(source.Config); missionID != "" {
+			return s.dispatchExploration(ctx, source, missionID, scheduledFor, now)
+		}
+	}
+
 	// Backpressure marker: manual awaits the clear, cron never blocks on it.
 	if manual {
 		if err := s.cache.Del(ctx, backpressureKey(source.ID)); err != nil {

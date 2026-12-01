@@ -33,6 +33,16 @@ func NewScheduler(service *Service) *Scheduler {
 	return &Scheduler{service: service, stop: make(chan struct{})}
 }
 
+// UseExploration attaches an optional Exploration V2 starter so a source whose
+// config carries an explorationMissionId dispatches a V2 run. It must be called
+// before Start; a nil starter keeps the legacy crawl path unchanged.
+func (s *Scheduler) UseExploration(starter ExplorationStarter) {
+	if s == nil || s.service == nil {
+		return
+	}
+	s.service.exploration = starter
+}
+
 // Start launches the loop aligned to the next 30-second boundary. The one-time
 // legacy RSS seed cache TTL migration runs first, in the same goroutine: NestJS
 // performs it from onModuleInit, i.e. before the first tick and independently of

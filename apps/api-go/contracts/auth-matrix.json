@@ -11,15 +11,15 @@
   },
   "failClosedRule": "any non-public endpoint without @Permissions/@AllowAuthenticated fails generation (mirrors runtime PermissionsGuard)",
   "totals": {
-    "controllers": 71,
-    "endpoints": 370,
+    "controllers": 72,
+    "endpoints": 393,
     "public": 30,
     "allowAuthenticated": 19,
-    "permissionGated": 321,
-    "permissionGatedDenyWithoutPermission": 321,
+    "permissionGated": 344,
+    "permissionGatedDenyWithoutPermission": 344,
     "platformAdminInHandler": 16,
     "internalTokenGuarded": 4,
-    "wrongOrgRuntimeRequired": 340,
+    "wrongOrgRuntimeRequired": 363,
     "heuristicRows": 16
   },
   "rows": [
@@ -8767,6 +8767,559 @@
       ],
       "confidence": "static",
       "source": "src/modules/user-settings/user-ui-settings.controller.ts",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/missions",
+      "controller": "ExplorationController",
+      "handler": "listMissions",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/missions",
+      "controller": "ExplorationController",
+      "handler": "createMission",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/missions/:id",
+      "controller": "ExplorationController",
+      "handler": "getMission",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/admin/exploration/missions/:id",
+      "controller": "ExplorationController",
+      "handler": "updateMission",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/admin/exploration/missions/:id",
+      "controller": "ExplorationController",
+      "handler": "deleteMission",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/missions/:id/run",
+      "controller": "ExplorationController",
+      "handler": "triggerMissionRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/runs",
+      "controller": "ExplorationController",
+      "handler": "createAdHocRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/runs",
+      "controller": "ExplorationController",
+      "handler": "listRuns",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/runs/:id",
+      "controller": "ExplorationController",
+      "handler": "getRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/runs/:id/nodes",
+      "controller": "ExplorationController",
+      "handler": "listRunNodes",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/runs/:id/steps",
+      "controller": "ExplorationController",
+      "handler": "listRunSteps",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/runs/:id/stream",
+      "controller": "ExplorationController",
+      "handler": "streamRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/runs/:id/pause",
+      "controller": "ExplorationController",
+      "handler": "pauseRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/runs/:id/resume",
+      "controller": "ExplorationController",
+      "handler": "resumeRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/runs/:id/cancel",
+      "controller": "ExplorationController",
+      "handler": "cancelRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/runs/:id/retry-failed",
+      "controller": "ExplorationController",
+      "handler": "retryFailedRun",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/nodes/:id/deliver",
+      "controller": "ExplorationController",
+      "handler": "deliverNode",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write",
+        "items.write"
+      ],
+      "permissionMode": "all",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/blueprints",
+      "controller": "ExplorationController",
+      "handler": "listBlueprints",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "GET",
+      "route": "/api/admin/exploration/blueprints/:id",
+      "controller": "ExplorationController",
+      "handler": "getBlueprint",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.read"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/blueprints",
+      "controller": "ExplorationController",
+      "handler": "createBlueprint",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "PATCH",
+      "route": "/api/admin/exploration/blueprints/:id",
+      "controller": "ExplorationController",
+      "handler": "updateBlueprint",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/blueprints/:id/versions/:version/approve",
+      "controller": "ExplorationController",
+      "handler": "approveBlueprintVersion",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
+      "riskNotes": ""
+    },
+    {
+      "method": "POST",
+      "route": "/api/admin/exploration/blueprints/:id/versions/:version/rollback",
+      "controller": "ExplorationController",
+      "handler": "rollbackBlueprintVersion",
+      "anonymous": "denied",
+      "authenticatedWithoutPermission": "denied",
+      "authenticatedWithPermission": "allowed",
+      "wrongOrg": "runtime-required",
+      "permission": [
+        "crawl.write"
+      ],
+      "permissionMode": "any",
+      "ordinaryOrgAdmin": "runtime-required",
+      "platformAdmin": "runtime-required",
+      "platformOnly": false,
+      "platformCheckSource": null,
+      "runtimeVerificationRequired": [
+        "wrong-org-membership"
+      ],
+      "confidence": "static",
+      "source": "internal/exploration/api/handler.go",
       "riskNotes": ""
     }
   ]
