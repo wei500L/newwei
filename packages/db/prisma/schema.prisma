@@ -84,6 +84,12 @@ model Org {
   archiveArticleClassifications        ArchiveArticleClassification[]
   processedArticleTermHourly           ProcessedArticleTermHourly[]
   crawlMediaBlobs                      CrawlMediaBlob[]
+  explorationBlueprints                ExplorationBlueprint[]
+  explorationBlueprintVersions         ExplorationBlueprintVersion[]
+  explorationMissions                  ExplorationMission[]
+  explorationRuns                      ExplorationRun[]
+  explorationNodes                     ExplorationNode[]
+  explorationSteps                     ExplorationStep[]
 }
 
 model MachineAccessToken {
@@ -2475,4 +2481,219 @@ model KnowledgeGraphIngestionState {
   lastProcessedArticleId String?
   createdAt              DateTime  @default(now())
   updatedAt              DateTime  @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Exploration Engine V2 (EXPLORE-CORE-001). These six tables are the durable
+// backbone of the AI autonomous exploration system. Every table is scoped to a
+// single Org via onDelete: Cascade so tenant deletion never orphans rows.
+// ---------------------------------------------------------------------------
+
+enum ExplorationRunStatus {
+  pending
+  planning
+  exploring
+  reflecting
+  paused
+  completed
+  failed
+  canceled
+  budget_exhausted
+}
+
+enum ExplorationRunMode {
+  production
+  dry_run
+  replay
+}
+
+enum ExplorationNodeKind {
+  seed
+  hub
+  list
+  article
+  feed
+  unknown
+}
+
+enum ExplorationNodeStatus {
+  queued
+  fetching
+  completed
+  skipped
+  failed
+  canceled
+}
+
+enum ExplorationBlueprintStatus {
+  draft
+  candidate
+  active
+  degraded
+  archived
+}
+
+enum ExplorationStepPhase {
+  observe
+  plan
+  act
+  reflect
+  deliver
+  guardrail
+}
+
+model ExplorationBlueprint {
+  id                  String                     @id @default(cuid())
+  org                 Org                        @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId               String
+  name                String
+  description         String?
+  matchHost           String
+  status              ExplorationBlueprintStatus @default(draft)
+  activeVersion       Int?
+  config              Json
+  reliabilityScore    Float                      @default(0.5)
+  consecutiveFailures Int                        @default(0)
+  lastVerifiedAt      DateTime?
+  createdById         String
+  updatedById         String?
+  createdAt           DateTime                   @default(now())
+  updatedAt           DateTime                   @updatedAt
+
+  @@unique([orgId, name])
+  @@index([orgId, matchHost, status])
+}
+
+model ExplorationBlueprintVersion {
+  id              String                     @id @default(cuid())
+  blueprintId     String
+  org             Org                        @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId           String
+  version         Int
+  status          ExplorationBlueprintStatus @default(candidate)
+  sourceRunId     String?
+  rationale       String?                    @db.Text
+  evidenceMetrics Json?
+  config          Json
+  diffSummary     Json?
+  createdById     String
+  approvedById    String?
+  approvedAt      DateTime?
+  createdAt       DateTime                   @default(now())
+
+  @@unique([blueprintId, version])
+  @@index([orgId, blueprintId, status])
+}
+
+model ExplorationMission {
+  id             String   @id @default(cuid())
+  org            Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId          String
+  name           String
+  description    String?
+  goalPrompt     String   @db.Text
+  seedUrls       Json
+  topicKeywords  Json
+  blueprintId    String?
+  newsSourceId   String?
+  guardrails     Json
+  deliveryPolicy Json
+  isActive       Boolean  @default(true)
+  createdById    String
+  updatedById    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([orgId, name])
+  @@index([orgId, isActive, updatedAt])
+}
+
+model ExplorationRun {
+  id                String               @id @default(cuid())
+  org               Org                  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId             String
+  missionId         String?
+  blueprintId       String?
+  blueprintVersion  Int?
+  mode              ExplorationRunMode   @default(production)
+  status            ExplorationRunStatus @default(pending)
+  goalPrompt        String               @db.Text
+  seedUrls          Json
+  topicKeywords     Json
+  guardrails        Json
+  deliveryPolicy    Json
+  budgetUsage       Json
+  counters          Json
+  pagesFetched      Int                  @default(0)
+  articlesFound     Int                  @default(0)
+  articlesDelivered Int                  @default(0)
+  llmCallsUsed      Int                  @default(0)
+  tokensUsed        Int                  @default(0)
+  failedNodes       Int                  @default(0)
+  stopReason        String?
+  lastError         String?              @db.Text
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  createdById       String
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  @@index([orgId, status, createdAt])
+  @@index([orgId, missionId, createdAt])
+}
+
+model ExplorationNode {
+  id                 String                @id @default(cuid())
+  runId              String
+  org                Org                   @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId              String
+  parentNodeId       String?
+  url                String                @db.Text
+  canonicalUrl       String?               @db.Text
+  urlFingerprint     String                @db.VarChar(64)
+  kind               ExplorationNodeKind   @default(unknown)
+  status             ExplorationNodeStatus @default(queued)
+  depth              Int                   @default(0)
+  clusterKey         String?
+  title              String?
+  priorityScore      Float                 @default(0)
+  freshnessScore     Float                 @default(0)
+  qualityScore       Float?
+  decisionAction     String?
+  decisionSource     String?
+  decisionReason     String?               @db.Text
+  decisionConfidence Float?
+  crawlResultId      String?
+  deliveredItemId    String?
+  httpStatus         Int?
+  contentSnippet     String?               @db.Text
+  lastError          String?               @db.Text
+  discoveredAt       DateTime              @default(now())
+  fetchedAt          DateTime?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+
+  @@unique([runId, urlFingerprint])
+  @@index([runId, status, priorityScore])
+  @@index([orgId, runId, kind])
+}
+
+model ExplorationStep {
+  id              String                @id @default(cuid())
+  runId           String
+  org             Org                   @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  orgId           String
+  sequence        Int
+  phase           ExplorationStepPhase
+  nodeId          String?
+  title           String
+  summary         String                @db.Text
+  decisionPayload Json?
+  metrics         Json?
+  durationMs      Int                   @default(0)
+  error           String?               @db.Text
+  createdAt       DateTime              @default(now())
+
+  @@unique([runId, sequence])
+  @@index([runId, phase, sequence])
 }
