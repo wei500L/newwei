@@ -4,7 +4,7 @@
 
 ## 任务记录
 
-- 状态：`planned`（提示词已生成，未认领）。
+- 状态：`pr_open`（[PR #191](https://github.com/wei500L/newwei/pull/191)，Ready）。
 - 规划基线：`origin/main = 5a0819e6794a9aac0a542effa5ca71840a68bf38`；规划时间：2026-11-29。
 - 波次：Wave 2A（与 `EXPLORE-ENGINE-001`、`EXPLORE-DELIVERY-001`、`EXPLORE-QUEUE-001` 4 路并行，零文件冲突）。
 - 前置：`EXPLORE-CORE-001`、`EXPLORE-PREFILTER-001`。
@@ -14,8 +14,8 @@
 
 ## 交付记录（编码窗口填写）
 
-- 分支 / PR / Ready：
-- 最终 head SHA：
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：
-- 实际范围 / 排除项：
-- 剩余问题：
+- 分支 / PR / Ready：`codex/explore-planner` / [PR #191](https://github.com/wei500L/newwei/pull/191) / Ready（非 draft）。
+- 最终 head SHA（实现提交）：`b229e5d3e080277be6320189c2e48e1dbb2ac7aa`（本交付记录另追加 docs 提交）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run `46717701303`，`headSha=b229e5d3`，`conclusion=success`；`verify`（Lint / Typecheck / Go tests / Build）、`api-go-user-settings-integration`、`vector-integration`、`globe-vendor` 均 success，`contract-baseline-regen` / `go-modules-regen` skipped（不算通过）。
+- 实际范围 / 排除项：仅新增 `apps/api-go/internal/exploration/planner/{circuit.go,prompts.go,schema.go,planner.go,learner.go,planner_test.go}`；未改动 `internal/litellmcompat/*`、任何 `crawlfrontier*` 或共享接线/地图文件；未新增对外 API/SSE 契约。
+- 剩余问题：需在 Wave 3 由 `EXPLORE-API-001` 完成 `cmd/api` 装配与真实 LiteLLM 端到端验证；本机未运行 build/test，仅以普通 CI 精确 head 为运行证据。
