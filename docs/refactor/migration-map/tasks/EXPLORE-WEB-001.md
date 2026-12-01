@@ -4,7 +4,7 @@
 
 ## 任务记录
 
-- 状态：`planned`（提示词已生成，未认领）。
+- 状态：`pr_open`（PR [#195](https://github.com/wei500L/newwei/pull/195) Ready，普通 CI 全绿，待合入）。
 - 规划基线：`origin/main = 5a0819e6794a9aac0a542effa5ca71840a68bf38`；规划时间：2026-11-29。
 - 波次：Wave 3B（按总架构第三节锁定契约，可与 `EXPLORE-API-001` 完全并行，零文件冲突）。
 - 前置：`EXPLORE-CORE-001`（或直接基于锁定契约与 Wave 3A 并行）。
@@ -14,8 +14,8 @@
 
 ## 交付记录（编码窗口填写）
 
-- 分支 / PR / Ready：
-- 最终 head SHA：
-- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：
-- 实际范围 / 排除项：
-- 剩余问题：
+- 分支 / PR / Ready：`codex/explore-web` / [#195](https://github.com/wei500L/newwei/pull/195) / Ready（非 draft，`MERGEABLE`）。
+- 最终 head SHA：`1c16786c9924b32b25dfd9619197991dbafac546`（代码交付 head；本文件为随后的 docs-only 回填提交）。
+- 普通 CI run 与结论（`gh run view --json conclusion,headSha,jobs`）：run [46720652259](https://github.com/wei500L/newwei/actions/runs/46720652259) `conclusion=success`，`headSha=1c16786c`；`verify` 作业内 `Lint` / `Typecheck` / `Web component tests with coverage` / `Build` 均 `success`，`vector-integration`、`api-go-user-settings-integration`、`globe-vendor` 均 `success`；`go-modules-regen`、`contract-baseline-regen` 为 label 条件触发的 `skipped`（不计入通过）。
+- 实际范围 / 排除项：新增 `apps/web/app/(app)/admin/ops/exploration/**`（`page.tsx`、`exploration.types.ts`、`exploration-api.ts`、`use-exploration-api.ts`、`use-run-stream.ts`、`exploration-console.tsx`、`mission-launcher-drawer.tsx`、`run-detail-drawer.tsx`、`ai-reasoning-timeline.tsx`、`run-frontier-nodes-panel.tsx`、`discovered-articles-tab.tsx`、`blueprint-memory-panel.tsx` 及两个 `.test.tsx`；单文件 < 400 行、strict TS、无 `any`）；`ops-content.tsx` 仅追加 `exploration` 入口卡片；`lib/locales/{zh,en}.json` 仅追加顶层 `exploration` 命名空间（各 +231 行，en/zh 键完全对齐）。排除（未触碰）：`crawl-frontier/**`、`apps/api-go/**`，以及既有 `ops` 命名空间其余键。
+- 剩余问题：无阻塞；待与后端 `EXPLORE-API-001` 联调。SSE 订阅 `/runs/:id/stream` 由后端负责 20s 心跳保活，前端在 `done`/断连时回退 REST 刷新；未连接真实 api-go / Crawl4AI / LiteLLM。
