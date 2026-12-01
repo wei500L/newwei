@@ -1,5 +1,13 @@
 # 后端迁移地图
 
+## 2026-12-02 EXPLORE AI 自主探索 V2 Wave 3A 已合入 main（#196，8/9 完成，进入最终退场 Wave 4A）
+
+基线 main `85f14a28cc883f1f67559f2aebfc79bd96fa96cc`。
+
+- [EXPLORE-API-001](tasks/EXPLORE-API-001.md)：[#196](https://github.com/wei500L/newwei/pull/196) → merge `85f14a28cc88`；最终分支 head `36ebe2044899` 普通 CI [46733905028](https://github.com/wei500L/newwei/actions/runs/46733905028) 4 主 job 全 success（2 regen skipped 不算通过）。23 条 `/api/admin/exploration/*` REST + SSE 路由、OpenAPI/auth-matrix 合约、`cmd/api` HTTP/Worker 接线与 `newssourcescheduler` opt-in 触发器全部就位。
+
+现仅剩最终清场 **[EXPLORE-RETIRE-001](tasks/EXPLORE-RETIRE-001.md)**（Wave 4A）：迁移剩余 `news-sources` 引用并安全删除旧版 45.9k 行后端 6 包与 5.2k 行前端双巨石。
+
 ## 2026-12-01 EXPLORE AI 自主探索 V2 Wave 2 + 3B 已合入 main（#191–#195，总计 7/9 完成）
 
 基线 main `9e8dc489ebbd60f56324e8687931945dbf066007`。Wave 2 全部 4 项后端核心包与 Wave 3B 前端新探索台（零文件交集）均以 merge commit 合入 main：

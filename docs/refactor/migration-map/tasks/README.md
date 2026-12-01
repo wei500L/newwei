@@ -1,10 +1,10 @@
 # 任务认领与历史恢复索引
 
-## 2026-11-29 EXPLORE AI 自主探索系统 V2 重构（4 波次 9 项；7/9 已 merged，进入 Wave 3A 网关接线）
+## 2026-11-29 EXPLORE AI 自主探索系统 V2 重构（4 波次 9 项；8/9 已 merged，仅剩 Wave 4A 旧系统清场退役）
 
-基线 main `9e8dc489ebbd60f56324e8687931945dbf066007`。来源：[AI 自主探索系统重构总架构](../EXPLORATION-V2-ARCHITECTURE.md)。纪律：[EXPLORE-COMMON](EXPLORE-COMMON.md)（用户已确认：取消 ReactFlow 假 DAG 画布、`deliveryPolicy.autoIngestToItems` 默认 `true`、证据门控蓝图记忆 + 漂移降级替代 3× Shadow Run）。
+基线 main `85f14a28cc883f1f67559f2aebfc79bd96fa96cc`。来源：[AI 自主探索系统重构总架构](../EXPLORATION-V2-ARCHITECTURE.md)。纪律：[EXPLORE-COMMON](EXPLORE-COMMON.md)（用户已确认：取消 ReactFlow 假 DAG 画布、`deliveryPolicy.autoIngestToItems` 默认 `true`、证据门控蓝图记忆 + 漂移降级替代 3× Shadow Run）。
 
-Wave 1（#189、#190）、Wave 2 全部 4 项（#191–#194）及前端 Wave 3B（#195）均已于 2026-12-01 零冲突合入 main，各源 PR 普通 CI 精确 head 4 主 job 全 success。下一步启动 **Wave 3A（`EXPLORE-API-001`）**，合入后启动最终清场 **Wave 4A（`EXPLORE-RETIRE-001`）**：
+Wave 1–3 全部 8 项（#189–#196）均已零冲突合入 main，Exploration Engine V2 已端到端贯通（Prisma Schema / 领域与存储 / 双语摘要预筛 / AI 规划官与蓝图记忆 / 统一状态机 / `itemsingest` 质量门控直通桥 / BullMQ 高并发 Worker / 23 条 REST+SSE API 与合约 / 模块化 Next.js 新控制台）。现仅剩最后一步 **Wave 4A（`EXPLORE-RETIRE-001`）** 执行旧 45.9k 行后端与 5.2k 行前端安全退场：
 
 | 波次 | 任务 | 状态 | Worktree Slug | 前置 | 提示词 |
 |---|---|---|---|---|---|
@@ -14,9 +14,9 @@ Wave 1（#189、#190）、Wave 2 全部 4 项（#191–#194）及前端 Wave 3B�
 | 2B | [EXPLORE-ENGINE-001](EXPLORE-ENGINE-001.md) | `merged` (#194) | `explore-engine` | CORE、PREFILTER | [提示词](EXPLORE-ENGINE-001.prompt.md) |
 | 2C | [EXPLORE-DELIVERY-001](EXPLORE-DELIVERY-001.md) | `merged` (#193) | `explore-delivery` | CORE | [提示词](EXPLORE-DELIVERY-001.prompt.md) |
 | 2D | [EXPLORE-QUEUE-001](EXPLORE-QUEUE-001.md) | `merged` (#192) | `explore-queue` | CORE | [提示词](EXPLORE-QUEUE-001.prompt.md) |
-| 3A | [EXPLORE-API-001](EXPLORE-API-001.md) | `planned` | `explore-api` | Wave 2 全部 4 项（已满足） | [提示词](EXPLORE-API-001.prompt.md) |
+| 3A | [EXPLORE-API-001](EXPLORE-API-001.md) | `merged` (#196) | `explore-api` | Wave 2 全部 4 项 | [提示词](EXPLORE-API-001.prompt.md) |
 | 3B | [EXPLORE-WEB-001](EXPLORE-WEB-001.md) | `merged` (#195) | `explore-web` | CORE | [提示词](EXPLORE-WEB-001.prompt.md) |
-| 4A | [EXPLORE-RETIRE-001](EXPLORE-RETIRE-001.md) | `planned` | `explore-retire` | Wave 3 全部 2 项（待 3A） | [提示词](EXPLORE-RETIRE-001.prompt.md) |
+| 4A | [EXPLORE-RETIRE-001](EXPLORE-RETIRE-001.md) | `planned` | `explore-retire` | Wave 3 全部 2 项（已满足） | [提示词](EXPLORE-RETIRE-001.prompt.md) |
 
 ## 2026-11-10 LOGIC 业务逻辑修复（处理链路；A 波 4 项已 merged，B 波 planned）
 
